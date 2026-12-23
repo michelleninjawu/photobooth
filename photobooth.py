@@ -630,6 +630,22 @@ def take_next_photo():
         flash_message("STRIP FULL", seconds=0.6)
 
 
+def take_countdown_strip():
+    """Capture each remaining frame after a visible 3-2-1 countdown."""
+    if strip_is_full():
+        save_and_advance()
+
+    while not strip_is_full():
+        for number in (3, 2, 1):
+            print(f"Photo {current_slot + 1}/{current_capacity()} in {number}...")
+            update_lcd(overlay_text=str(number))
+            time.sleep(1)
+
+        take_next_photo()
+
+    update_lcd()
+
+
 def browsable_paths():
     entries = []
     for path in ARCHIVE_DIR.glob("*.jpg"):
@@ -946,6 +962,8 @@ def handle_short_presses(count):
         next_frame_same_capacity()
     elif count == 3:
         toggle_strip_capacity()
+    elif count == 5:
+        take_countdown_strip()
     else:
         print(f"Creation mode: ignoring {count} short presses")
 
