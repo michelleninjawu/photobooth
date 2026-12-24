@@ -6,7 +6,7 @@ Code for Overtinker's portable photobooth.
 
 | Presses | Create Mode | Browse Mode |
 | --- | --- | --- |
-| 1 short | Countdown 3-2-1 and take a photo (or save the strip + start a new one if it's full) | Next older strip |
+| 1 short | Countdown 3-2-1 before each photo until the strip is full (or save the strip + start a new one if it's full) | Next older strip |
 | 2 short | Next frame design | Next newer strip |
 | 3 short | Switch between 3-photo and 4-photo | Print two copies side by side |
 | Long press (1s+) | Switch to browse | Switch to create |

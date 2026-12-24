@@ -630,17 +630,19 @@ def take_next_photo():
         flash_message("STRIP FULL", seconds=0.6)
 
 
-def take_countdown_photo():
-    """Count down, then capture one photo for the current strip."""
+def take_countdown_strip():
+    """Count down and capture each remaining photo in the current strip."""
     if strip_is_full():
         return
 
-    for number in (3, 2, 1):
-        print(f"Photo {current_slot + 1}/{current_capacity()} in {number}...")
-        update_lcd(overlay_text=str(number))
-        time.sleep(1)
+    while not strip_is_full():
+        for number in (3, 2, 1):
+            print(f"Photo {current_slot + 1}/{current_capacity()} in {number}...")
+            update_lcd(overlay_text=str(number))
+            time.sleep(1)
 
-    take_next_photo()
+        take_next_photo()
+
     update_lcd()
 
 
@@ -955,7 +957,7 @@ def handle_short_presses(count):
         if strip_is_full():
             save_and_advance()
         else:
-            take_countdown_photo()
+            take_countdown_strip()
     elif count == 2:
         next_frame_same_capacity()
     elif count == 3:
